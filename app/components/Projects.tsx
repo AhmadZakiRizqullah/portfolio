@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+// import Link from "next/link";
 
 const Projects = () => {
   const projects = [
@@ -26,6 +26,16 @@ const Projects = () => {
     },
     {
       id: 3,
+      title: "Guitar Chord AI Master",
+      description: "Sistem edukasi chord guitar untuk pemula dengan integrasi YoloV8 untuk deteksi chord yang benar.",
+      image: "/image/GuitarChordAI.png",
+      technologies: ["Python", "YoloV8", "Flask", "HTML", "CSS", "JavaScript", "PHP"],
+      category: "Artificial Intelligence and Web Development",
+      github: "https://github.com/AhmadZakiRizqullah/GuitarChordAI",
+      live: null
+    },
+    {
+      id: 4,
       title: "IoT Distance Monitoring",
       description: "Sistem monitoring lingkungan kampus menggunakan sensor HC-SR04 dan Arduino untuk mengukur Jarak.",
       image: "/image/iot-project.png",
@@ -35,8 +45,8 @@ const Projects = () => {
       live: null
     },
     {
-      id: 4,
-      title: " ",
+      id: 5,
+      title: "House Price Prediction",
       description: "Analisis Harga Rumah di Bandung Menggunakan Metode Regresi Linier",
       image: "/image/ml-project.png",
       technologies: ["Python", "Google Colab"],
@@ -45,17 +55,17 @@ const Projects = () => {
       live: null
     },
     {
-      id: 5,
-      title: "E-Commerce Platform",
-      description: "Platform e-commerce lengkap dengan sistem manajemen inventori, pembayaran, dan dashboard admin.",
-      image: "/image/ecommerce.png",
-      technologies: ["Next.js", "TypeScript", "PostgreSQL", "Stripe"],
-      category: "Web Development",
-      github: "https://github.com/AhmadZakiRizqullah/ecommerce",
-      live: "https://ecommerce-demo.vercel.app"
+      id: 6,
+      title: "My Komplek",
+      description: "Aplikasi untuk mengelola data komplek dengan sistem manajemen pengunjung yang terdigitalisasi.",
+      image: "/image/logo-baru.png",
+      technologies: ["Flutter", "Dart"],
+      category: "Mobile Development",
+      github: "https://github.com/AhmadZakiRizqullah/MyKomplek",
+      live: null
     },
     {
-      id: 6,
+      id: 7,
       title: "Stock Calculator",
       description: "Aplikasi kalkulator harga saham dengan menggunakan Flutter dan Dart.",
       image: "/image/Calcu.png",
@@ -64,7 +74,26 @@ const Projects = () => {
       github: "https://github.com/AhmadZakiRizqullah/KalkulatorSaham",
       live: null
     },
-
+    {
+      id: 8,
+      title: "Nexus Cow",
+      description: "Sistem monitoring kesehatan dan lokasi sapi dengan menggunakan GPS dan ESP32.",
+      image: "/image/NexusCow.png",
+      technologies: ["PHP", "ESP32", "GPS", "MQTT"],
+      category: "IOT and Web Development",
+      github: "https://github.com/AhmadZakiRizqullah/NexusCow",
+      live: null
+    },
+    {
+      id: 9,
+      title: "CodeLab OS",
+      description: "Sistem operasi khusus praktikum pemrograman untuk mahasiswa baru program studi teknik komputer.",
+      image: "/image/CodeLab.png",
+      technologies: ["OS"],
+      category: "Operating System",
+      github: "https://github.com/AhmadZakiRizqullah/CodeLabOS",
+      live: null
+    }
   ];
 
   return (
@@ -142,7 +171,7 @@ const Projects = () => {
         ))}
       </div>
       
-      <div className="text-center mt-12">
+      {/* <div className="text-center mt-12">
         <Link
           href="/projects"
           className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-lg transition-all hover:-translate-y-1 shadow-lg"
@@ -152,7 +181,7 @@ const Projects = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>
         </Link>
-      </div>
+      </div> */}
     </section>
   );
 };

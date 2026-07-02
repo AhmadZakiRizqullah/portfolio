@@ -7,7 +7,7 @@ const Skills = () => {
         { name: "Next.js", icon: "▲" },
         { name: "TypeScript", icon: "TS" },
         { name: "TailwindCSS", icon: "🌊" },
-        { name: "HTML/CSS", icon: "🌐" },
+        { name: "Flutter", icon: "🐦" },
         { name: "JavaScript", icon: "JS" }
       ]
     },
@@ -34,14 +34,25 @@ const Skills = () => {
       ]
     },
     {
+      category: "Artificial Intelligence",
+      skills: [
+        { name: "Python", icon: "🐍" },
+        { name: "TensorFlow", icon: "🤖" },
+        { name: "PyTorch", icon: "🔥" },
+        { name: "OpenCV", icon: "🌐" },
+        { name: "Keras", icon: "🔥" },
+        { name: "CNN", icon: "🔥" },
+      ]
+    },
+    {
       category: "Tools & Others",
       skills: [
         { name: "Git", icon: "📝" },
-        { name: "VS Code", icon: "💻" },
+        { name: "Cisco Packet Tracer", icon: "🌐" },
         { name: "Figma", icon: "🎨" },
         { name: "Postman", icon: "📮" },
-        { name: "Canva", icon: "🎨" },
-        { name: "Agile", icon: "🔄" }
+        { name: "Anaconda", icon: "🐍" },
+        { name: "Eagle PCB", icon: "💻" }
       ]
     }
   ];

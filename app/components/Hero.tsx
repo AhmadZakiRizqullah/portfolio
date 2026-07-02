@@ -13,7 +13,7 @@ const Hero = () => {
           Mahasiswa Teknik Komputer | Aspiring Computer Engineer
         </h2>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-xl animate-fade-in-delayed">
-          Seorang mahasiswa teknik komputer dengan gairah pada pengembangan web dan Artificial Intelligence (AI) untuk memecahkan masalah dunia nyata.
+          Seorang mahasiswa teknik komputer dengan gairah pada web development, mobile development dan Artificial Intelligence (AI) untuk memecahkan masalah dunia nyata.
         </p>
         <div className="flex flex-wrap gap-4 animate-fade-in-delayed-2">
           <Link
@@ -27,13 +27,6 @@ const Hero = () => {
             className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-white font-medium rounded-lg border border-gray-200 dark:border-gray-700 transition-all hover:-translate-y-1 shadow-lg hover:border-purple-500 dark:hover:border-purple-500"
           >
             Hubungi Saya
-          </a>
-          <a
-            href="/cv.pdf"
-            download
-            className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-all hover:-translate-y-1 shadow-lg"
-          >
-            Unduh CV
           </a>
         </div>
       </div>

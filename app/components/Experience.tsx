@@ -5,28 +5,29 @@ const Experience = () => {
         Pengalaman
       </h2>
       <div className="space-y-8">
-        {/* Internship */}
-        {/*<div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
+        {true && (
+        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
             <div>
               <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">
-                Software Developer Intern
+                Computer Vision Research Intern
               </h3>
               <p className="text-lg text-gray-700 dark:text-gray-300">
-                PT. Tech Solutions Indonesia
+                Badan Riset dan Inovasi Nasional
               </p>
             </div>
             <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
-              Juni 2024 - Agustus 2024
+              Februari 2026 - Sekarang
             </span>
           </div>
           <ul className="space-y-2 text-gray-600 dark:text-gray-400">
-            <li>• Mengembangkan fitur dashboard admin menggunakan React dan TypeScript, meningkatkan efisiensi pengelolaan data sebesar 30%</li>
-            <li>• Mengintegrasikan API RESTful dengan backend Node.js dan database PostgreSQL</li>
-            <li>• Berkolaborasi dengan tim 5 orang dalam pengembangan aplikasi e-commerce</li>
-            <li>• Menerapkan unit testing dengan Jest dan React Testing Library</li>
+            <li>• Berkolaborasi dengan tim 3 orang dalam pengembangan sistem computer vision</li>
+            <li>• Mengembangkan aplikasi AI, OpenCV, dan Sistem real time</li>
+            <li>• Membuat Sistem AI untuk pengenalan wajah dan deteksi objek yang terintegrasi dengan telegram</li>
+            <li>• Membuat aplikasi untuk pengenalan objek berbahaya dengan YOLOv8 dan aksi berbahaya dengan LSTM</li>
+
           </ul>
-        </div>*/}
+        </div>)}
 
         {/* Asisten Laboratorium */}
 {/*        <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
@@ -86,7 +87,7 @@ const Experience = () => {
               </p>
             </div>
             <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
-              2025 - Sekarang
+              Februari 2025 - Januari 2026
             </span>
           </div>
           <ul className="space-y-2 text-gray-600 dark:text-gray-400">

@@ -20,9 +20,9 @@ const About = () => {
               Fokus & Minat
             </h3>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
-              Saat ini saya fokus pada pengembangan web full-stack dan Artificial Intelligence (AI). 
-              Saya tertarik dengan machine learning, keamanan siber, dan pengembangan sistem embedded. 
-              Teknologi yang sedang saya pelajari meliputi React, Next.js, Node.js, dan berbagai protokol AI.
+              Saat ini saya fokus pada pengembangan web, mobile development dan Artificial Intelligence (AI). 
+              Saya tertarik dengan machine learning, keamanan siber, dan pengembangan sistem yang cerdas. 
+              Teknologi yang sedang saya pelajari meliputi Flutter, Dart, Python, React, Next.js, Node.js, OpenCV dan berbagai protokol AI.
             </p>
           </div>
           
@@ -41,7 +41,7 @@ const About = () => {
             </h3>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               Saya bercita-cita menjadi Computer Engineer yang dapat mengembangkan solusi teknologi yang berdampak positif 
-              bagi masyarakat. Ingin berkontribusi dalam proyek-proyek inovatif yang menggabungkan web development, 
+              bagi masyarakat. Ingin berkontribusi dalam proyek-proyek inovatif yang menggabungkan web development, mobile development,
               AI, dan machine learning untuk menciptakan sistem yang cerdas dan berkelanjutan.
             </p>
           </div>

@@ -24,12 +24,11 @@ const Education = () => {
               Mata Kuliah Relevan:
             </h4>
             <ul className="space-y-2 text-gray-600 dark:text-gray-400">
-              <li>• Kecerdasan Buatan</li>
+              <li>• Sistem Cerdas dan Automasi</li>
               <li>• Pemrograman Web</li>
-              <li>• Jaringan Komputer</li>
-              <li>• Pemrograman Berbasis Objek</li>
+              <li>• Pemrograman Aplikasi Mobile</li>
               <li>• Keamanan Jaringan Komputer</li>
-              <li>• Rekayasa Perangkat Lunak</li>
+              <li>• Kecerdasan Buatan</li>
             </ul>
           </div>
           
