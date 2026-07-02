@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const Hero = () => {
   return (
-    <section className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[80vh]">
+    <section className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[90vh] py-20">
       <div className="flex-1 animate-fade-in">
         <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-6 tracking-tight animate-gradient">
           Hello, I&apos;m <br />
