@@ -1,122 +1,215 @@
-import Link from "next/link";
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import SectionHeader from "./SectionHeader";
+
+interface BlogPost {
+  id: number;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  readTime: string;
+  tags: string[];
+}
+
+const blogPosts: BlogPost[] = [
+  {
+    id: 1,
+    title: "Membangun Sistem IoT untuk Monitoring Lingkungan Kampus",
+    excerpt:
+      "Studi kasus lengkap tentang pengembangan sistem monitoring suhu, kelembaban, dan kualitas udara menggunakan Arduino dan Node.js.",
+    category: "IoT & Embedded Systems",
+    date: "15 Desember 2024",
+    readTime: "8 min read",
+    tags: ["IoT", "Arduino", "Node.js", "Sensor"],
+  },
+  {
+    id: 2,
+    title: "Optimasi Performa Website dengan Next.js dan Lighthouse",
+    excerpt:
+      "Panduan mengenai teknik peningkatan performa halaman web modern di Next.js dengan pengukuran yang terstruktur.",
+    category: "Web Development",
+    date: "10 Desember 2024",
+    readTime: "6 min read",
+    tags: ["Next.js", "Performance", "Lighthouse", "SEO"],
+  },
+  {
+    id: 3,
+    title: "Implementasi Machine Learning untuk Prediksi IPK Mahasiswa",
+    excerpt:
+      "Proyek penelitian menggunakan algoritma Random Forest untuk memprediksi IPK mahasiswa berdasarkan data akademik.",
+    category: "Machine Learning",
+    date: "5 Desember 2024",
+    readTime: "10 min read",
+    tags: ["Python", "Scikit-learn", "Data Science", "Education"],
+  },
+  {
+    id: 4,
+    title: "Tutorial: Membuat REST API dengan Express.js dan MongoDB",
+    excerpt:
+      "Panduan bertahap membangun REST API yang terstruktur menggunakan Express.js, MongoDB, dan autentikasi JWT.",
+    category: "Backend Development",
+    date: "1 Desember 2024",
+    readTime: "12 min read",
+    tags: ["Express.js", "MongoDB", "JWT", "API"],
+  },
+];
 
 const Blog = () => {
-  const blogPosts = [
-    {
-      id: 1,
-      title: "Membangun Sistem IoT untuk Monitoring Lingkungan Kampus",
-      excerpt: "Studi kasus lengkap tentang pengembangan sistem monitoring suhu, kelembaban, dan kualitas udara menggunakan Arduino dan Node.js.",
-      category: "IoT & Embedded Systems",
-      date: "15 Desember 2024",
-      readTime: "8 min read",
-      tags: ["IoT", "Arduino", "Node.js", "Sensor"],
-      featured: true
-    },
-    {
-      id: 2,
-      title: "Optimasi Performa Website dengan Next.js dan Lighthouse",
-      excerpt: "Panduan lengkap tentang cara meningkatkan skor Lighthouse dari 65 menjadi 95+ dengan teknik optimasi yang tepat.",
-      category: "Web Development",
-      date: "10 Desember 2024",
-      readTime: "6 min read",
-      tags: ["Next.js", "Performance", "Lighthouse", "SEO"]
-    },
-    {
-      id: 3,
-      title: "Implementasi Machine Learning untuk Prediksi IPK Mahasiswa",
-      excerpt: "Proyek penelitian menggunakan algoritma Random Forest untuk memprediksi IPK mahasiswa berdasarkan data akademik.",
-      category: "Machine Learning",
-      date: "5 Desember 2024",
-      readTime: "10 min read",
-      tags: ["Python", "Scikit-learn", "Data Science", "Education"]
-    },
-    {
-      id: 4,
-      title: "Tutorial: Membuat REST API dengan Express.js dan MongoDB",
-      excerpt: "Panduan step-by-step untuk membuat REST API yang scalable dengan Express.js, MongoDB, dan JWT authentication.",
-      category: "Backend Development",
-      date: "1 Desember 2024",
-      readTime: "12 min read",
-      tags: ["Express.js", "MongoDB", "JWT", "API"]
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (selectedPost) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
     }
-  ];
+  }, [selectedPost]);
 
   return (
-    <section id="blog" className="py-20">
-      <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-8 text-center">
-        Blog & Tulisan Teknis
-      </h2>
-      <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-        Berbagi pengetahuan dan pengalaman dalam pengembangan teknologi. 
-        Tulisan ini membuktikan pemahaman mendalam tentang konsep teknis dan kemampuan menjelaskan dengan baik.
-      </p>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <section id="blog" className="py-14 sm:py-16">
+      <SectionHeader
+        index="06"
+        title="Tulisan Teknis"
+        subtitle="Catatan teknis seputar pengembangan web, sistem tertanam, dan machine learning."
+      />
+
+      <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
         {blogPosts.map((post) => (
           <article
             key={post.id}
-            className={`bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl overflow-hidden shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-2 ${
-              post.featured ? 'md:col-span-2' : ''
-            }`}
+            className="py-6 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
           >
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/30 dark:to-purple-900/30 text-blue-800 dark:text-blue-300 text-sm font-medium rounded-full">
-                  {post.category}
-                </span>
-                <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
-                  <span>{post.date}</span>
-                  <span>•</span>
-                  <span>{post.readTime}</span>
-                </div>
-              </div>
-              
-              <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-3 hover:from-purple-600 hover:to-pink-600 dark:hover:from-purple-400 dark:hover:to-pink-400 transition-all">
+            <div className="md:col-span-4 flex flex-col gap-1">
+              <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                {post.category}
+              </span>
+              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                {post.date} · {post.readTime}
+              </span>
+            </div>
+
+            <div className="md:col-span-8">
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-2">
                 {post.title}
               </h3>
-              
-              <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
                 {post.excerpt}
               </p>
-              
-              <div className="flex flex-wrap gap-2 mb-4">
-                {post.tags.map((tag, tagIndex) => (
-                  <span
-                    key={tagIndex}
-                    className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded-md"
-                  >
-                    #{tag}
-                  </span>
-                ))}
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <ul className="flex flex-wrap gap-1.5">
+                  {post.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="px-2 py-0.5 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                    >
+                      #{tag}
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedPost(post)}
+                  className="inline-flex items-center min-h-[44px] px-3 text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline underline-offset-4"
+                >
+                  Baca Ringkasan
+                </button>
               </div>
-              
-              <Link
-                href={`/blog/${post.id}`}
-                className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium transition-colors"
-              >
-                Baca Selengkapnya
-                <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
             </div>
           </article>
         ))}
       </div>
-      
-      <div className="text-center mt-12">
-        <Link
-          href="/blog"
-          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-lg transition-all hover:-translate-y-1 shadow-lg"
-        >
-          Lihat Semua Artikel
-          <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Link>
-      </div>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setSelectedPost(null)}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) {
+            setSelectedPost(null);
+          }
+        }}
+        aria-labelledby="blog-dialog-title"
+        className="w-[calc(100%-2rem)] max-w-xl rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 p-0 shadow-xl backdrop:bg-zinc-950/50"
+      >
+        {selectedPost && (
+          <div className="p-6 sm:p-8">
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <div>
+                <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400 mb-1">
+                  {selectedPost.category} · {selectedPost.date}
+                </p>
+                <h3
+                  id="blog-dialog-title"
+                  className="text-xl font-semibold text-zinc-900 dark:text-zinc-50"
+                >
+                  {selectedPost.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedPost(null)}
+                aria-label="Tutup ringkasan tulisan"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 shrink-0"
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.75}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed mb-5">
+              {selectedPost.excerpt}
+            </p>
+
+            <div className="p-4 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 mb-6">
+              {/* TODO: Link to dedicated /blog/[id] route once full markdown articles are published. */}
+              Naskah lengkap artikel ini sedang disiapkan (Segera hadir). Ringkasan di atas merupakan abstrak topik yang dibahas.
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <ul className="flex flex-wrap gap-1.5">
+                {selectedPost.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="px-2 py-0.5 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                  >
+                    #{tag}
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => setSelectedPost(null)}
+                className="btn-secondary"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 };
 
-export default Blog; 
+export default Blog;

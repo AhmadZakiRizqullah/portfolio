@@ -1,111 +1,160 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import ThemeToggle from "../components/ThemeToggle";
+import Footer from "../components/Footer";
+
+export const metadata: Metadata = {
+  title: "Go Mulung | Detail Proyek Ahmad Zaki",
+  description:
+    "Detail teknis proyek Go Mulung: sistem pendaftaran driver dan manajemen layanan transportasi sampah.",
+};
+
+const technologies = [
+  { name: "Next.js / React", role: "Frontend Framework" },
+  { name: "TailwindCSS", role: "UI & Styling System" },
+  { name: "TypeScript", role: "Type-safe Development" },
+  { name: "Node.js & MongoDB", role: "Backend & Data Storage" },
+];
+
+const features = [
+  {
+    title: "Pendaftaran & Manajemen Driver",
+    description:
+      "Alur registrasi terstruktur untuk calon pengemudi dengan pengelolaan data pengguna.",
+  },
+  {
+    title: "Pelacakan Status Real-time",
+    description:
+      "Pemantauan status pengangkutan dan ketersediaan armada secara langsung.",
+  },
+  {
+    title: "Desain Responsif & Mode Tema",
+    description:
+      "Tata letak adaptif untuk layar desktop maupun seluler dengan dukungan mode terang dan gelap.",
+  },
+];
 
 export default function ProjectAlpha() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-blue-900/20 dark:to-purple-900/20 relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-400/10 dark:bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow" />
-        <div className="absolute top-1/4 left-1/3 w-72 h-72 bg-purple-400/10 dark:bg-purple-500/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-pink-400/10 dark:bg-pink-500/10 rounded-full blur-3xl animate-pulse-slow" />
-        <div className="absolute bottom-1/4 right-1/3 w-72 h-72 bg-indigo-400/10 dark:bg-indigo-500/10 rounded-full blur-3xl animate-float-delayed" />
-      </div>
+    <div id="top" className="min-h-screen flex flex-col">
+      <header className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-stone-50/85 dark:bg-zinc-950/85 backdrop-blur-md">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
+          >
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.75}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+            <span>Kembali ke Portofolio</span>
+          </Link>
+          <ThemeToggle />
+        </div>
+      </header>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative">
-        {/* Project Header */}
-        <div className="text-center mb-16 animate-fade-in">
-          <h1 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-4 tracking-tight animate-gradient">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="mb-10">
+          <p className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3">
+            Detail Proyek · Web Development
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
             Go Mulung
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 font-light animate-fade-in-delayed">
-            Website to register as a driver from Go-mulung who will transport your trash anytime, anywhere
+          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+            Website untuk pendaftaran driver layanan transportasi sampah Go-mulung dengan sistem manajemen pengguna dan pelacakan real-time.
           </p>
         </div>
 
-        {/* Project Overview */}
-        <section className="mb-16 transform hover:-translate-y-1 transition-all duration-500">
-          <div className="relative w-full h-[400px] mb-8 rounded-2xl overflow-hidden">
-            <Image
-              src="/image/project.jpg"
-              alt="Project Alpha Preview"
-              fill
-              style={{objectFit: "cover"}}
-              className="shadow-xl"
-            />
-          </div>
-          <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-colors">
-            <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-6">
-              Overview
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
-              Website to register as a driver from Go-mulung. Built with Next.js and TailwindCSS, it offers a responsive and intuitive user interface.
-            </p>
-          </div>
-        </section>
+        <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-stone-100 dark:bg-zinc-900 mb-12">
+          <Image
+            src="/image/Mulung.png"
+            alt="Pratinjau antarmuka Go Mulung"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-cover"
+          />
+        </div>
 
-        {/* Technologies Used */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-6 text-center">
-            Technologies Used
+        <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-12">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50 mb-3">
+            Ringkasan
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-6 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400">Next.js</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">React Framework</p>
-            </div>
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-6 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400">TailwindCSS</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">Styling Framework</p>
-            </div>
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-6 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-blue-600 dark:from-pink-400 dark:to-blue-400">TypeScript</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">Programming Language</p>
-            </div>
-          </div>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Go Mulung dibangun sebagai platform pendaftaran pengemudi layanan pengangkutan sampah. Antarmuka dirancang agar mudah digunakan di perangkat seluler maupun desktop, mempermudah proses registrasi mitra serta pemantauan operasional.
+          </p>
         </section>
 
-        {/* Key Features */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-6 text-center">
-            Key Features
+        <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-12">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50 mb-6">
+            Teknologi yang Digunakan
           </h2>
-          <div className="space-y-4">
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-2">Real-time Data Visualization</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Interactive charts and graphs that update in real-time, providing immediate visual feedback.
-              </p>
-            </div>
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 dark:from-purple-400 dark:to-pink-400 mb-2">Responsive Design</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Fully responsive layout that works seamlessly across all device sizes.
-              </p>
-            </div>
-            <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl p-8 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-              <h3 className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-blue-600 dark:from-pink-400 dark:to-blue-400 mb-2">Dark Mode Support</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Built-in dark mode support for better visibility in low-light conditions.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {technologies.map((tech) => (
+              <div key={tech.name} className="surface-card p-5">
+                <h3 className="font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
+                  {tech.name}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  {tech.role}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* GitHub Link */}
-        <div className="text-center">
+        <section className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-12">
+          <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50 mb-6">
+            Fitur Utama
+          </h2>
+          <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
+            {features.map((feature) => (
+              <div key={feature.title} className="py-5 first:pt-0">
+                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 mb-1.5">
+                  {feature.title}
+                </h3>
+                <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+                  {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="flex flex-wrap gap-3">
           <a
-            href="https://github.com/ahmazaki/GoMulung"
+            href="https://go-mulung.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white font-medium rounded-2xl transition-all hover:-translate-y-1 shadow-lg"
+            className="btn-primary"
           >
-            View on GitHub
-            <svg className="w-6 h-6 ml-2" fill="currentColor" viewBox="0 0 24 24">
-              <path fillRule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" clipRule="evenodd" />
-            </svg>
+            Buka Live Demo
+          </a>
+          <a
+            href="https://github.com/AhmadZakiRizqullah/go-mulung"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            Lihat di GitHub
           </a>
         </div>
-      </div>
+      </main>
+
+      <Footer />
     </div>
   );
 }

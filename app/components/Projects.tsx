@@ -1,189 +1,271 @@
 import Image from "next/image";
-// import Link from "next/link";
+import Link from "next/link";
+import SectionHeader from "./SectionHeader";
+
+interface ProjectItem {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  category: string;
+  github: string;
+  live: string | null;
+  caseStudyHref?: string;
+  featured?: boolean;
+}
+
+const projects: ProjectItem[] = [
+  {
+    id: 1,
+    title: "Go Mulung - Sistem Pendaftaran Driver",
+    description:
+      "Website untuk pendaftaran driver layanan transportasi sampah Go-mulung dengan sistem manajemen pengguna dan pelacakan real-time.",
+    image: "/image/Mulung.png",
+    technologies: ["React", "Node.js", "MongoDB", "TailwindCSS"],
+    category: "Web Development",
+    github: "https://github.com/AhmadZakiRizqullah/go-mulung",
+    live: "https://go-mulung.vercel.app",
+    caseStudyHref: "/projectAlpha",
+    featured: true,
+  },
+  {
+    id: 2,
+    title: "Penilaian Proker HIMA",
+    description:
+      "Sistem penilaian proker Himpunan Mahasiswa Teknik Komputer UPI dengan fitur penilaian, umpan balik dosen, dan dashboard organisator.",
+    image: "/image/LogoPPK.png",
+    technologies: ["PHP", "MySQL", "Bootstrap", "CSS"],
+    category: "Web Development",
+    github: "https://github.com/AhmadZakiRizqullah/ProgramPenilaianProkerHIMA",
+    live: null,
+  },
+  {
+    id: 3,
+    title: "Guitar Chord AI Master",
+    description:
+      "Sistem edukasi chord gitar untuk pemula dengan integrasi YOLOv8 untuk mendeteksi posisi chord secara langsung.",
+    image: "/image/GuitarChordAI.png",
+    technologies: ["Python", "YOLOv8", "Flask", "JavaScript", "PHP"],
+    category: "AI & Web Development",
+    github: "https://github.com/AhmadZakiRizqullah/GuitarChordAI",
+    live: null,
+  },
+  {
+    id: 4,
+    title: "IoT Distance Monitoring",
+    description:
+      "Sistem pemantauan jarak lingkungan kampus menggunakan sensor HC-SR04 dan Arduino yang terhubung ke web.",
+    image: "/image/iot-project.png",
+    technologies: ["Arduino", "Node.js", "MQTT", "React"],
+    category: "IoT & Embedded",
+    github: "https://github.com/AhmadZakiRizqullah/iot-campus",
+    live: null,
+  },
+  {
+    id: 5,
+    title: "House Price Prediction",
+    description:
+      "Analisis prediksi harga rumah di Bandung menggunakan metode regresi linier berbasis data historis.",
+    image: "/image/ml-project.png",
+    technologies: ["Python", "Google Colab"],
+    category: "Data & Statistics",
+    github: "https://github.com/AhmadZakiRizqullah/RegresiLinier",
+    live: null,
+  },
+  {
+    id: 6,
+    title: "My Komplek",
+    description:
+      "Aplikasi mobile untuk mengelola data komplek perumahan dan manajemen kunjungan tamu secara digital.",
+    image: "/image/logo-baru.png",
+    technologies: ["Flutter", "Dart"],
+    category: "Mobile Development",
+    github: "https://github.com/AhmadZakiRizqullah/MyKomplek",
+    live: null,
+  },
+  {
+    id: 7,
+    title: "Stock Calculator",
+    description:
+      "Aplikasi kalkulator perhitungan nilai dan simulasi harga saham berbasis Flutter dan Dart.",
+    image: "/image/Calcu.png",
+    technologies: ["Flutter", "Dart"],
+    category: "Mobile Development",
+    github: "https://github.com/AhmadZakiRizqullah/KalkulatorSaham",
+    live: null,
+  },
+  {
+    id: 8,
+    title: "Nexus Cow",
+    description:
+      "Sistem pemantauan kesehatan dan lokasi ternak sapi berbasis modul GPS, ESP32, dan protokol MQTT.",
+    image: "/image/NexusCow.png",
+    technologies: ["PHP", "ESP32", "GPS", "MQTT"],
+    category: "IoT & Web",
+    github: "https://github.com/AhmadZakiRizqullah/NexusCow",
+    live: null,
+  },
+  {
+    id: 9,
+    title: "CodeLab OS",
+    description:
+      "Sistem operasi kustom untuk kebutuhan praktikum pemrograman mahasiswa baru Teknik Komputer.",
+    image: "/image/CodeLab.png",
+    technologies: ["Operating System"],
+    category: "Systems",
+    github: "https://github.com/AhmadZakiRizqullah/CodeLabOS",
+    live: null,
+  },
+];
 
 const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: "Go Mulung - Sistem Pendaftaran Driver",
-      description: "Website untuk pendaftaran driver layanan transportasi sampah Go-mulung dengan sistem manajemen pengguna dan tracking real-time.",
-      image: "/image/Mulung.png",
-      technologies: ["React", "Node.js", "MongoDB", "TailwindCSS"],
-      category: "Web Development",
-      github: "https://github.com/AhmadZakiRizqullah/go-mulung",
-      live: "https://go-mulung.vercel.app",
-      featured: true
-    },
-    {
-      id: 2,
-      title: "Penilaian Proker HIMA",
-      description: "Sistem penilaian proker Himpunan Mahasiswa Teknik Komputer UPI dengan fitur penilaian proker, feedback dosen, dan dashboard organisator.",
-      image: "/image/LogoPPK.png",
-      technologies: ["PHP", "MySQL", "Bootstrap", "CSS"],
-      category: "Web Development",
-      github: "https://github.com/AhmadZakiRizqullah/ProgramPenilaianProkerHIMA",
-      live: null
-    },
-    {
-      id: 3,
-      title: "Guitar Chord AI Master",
-      description: "Sistem edukasi chord guitar untuk pemula dengan integrasi YoloV8 untuk deteksi chord yang benar.",
-      image: "/image/GuitarChordAI.png",
-      technologies: ["Python", "YoloV8", "Flask", "HTML", "CSS", "JavaScript", "PHP"],
-      category: "Artificial Intelligence and Web Development",
-      github: "https://github.com/AhmadZakiRizqullah/GuitarChordAI",
-      live: null
-    },
-    {
-      id: 4,
-      title: "IoT Distance Monitoring",
-      description: "Sistem monitoring lingkungan kampus menggunakan sensor HC-SR04 dan Arduino untuk mengukur Jarak.",
-      image: "/image/iot-project.png",
-      technologies: ["Arduino", "Node.js", "MQTT", "React"],
-      category: "IoT & Embedded",
-      github: "https://github.com/AhmadZakiRizqullah/iot-campus",
-      live: null
-    },
-    {
-      id: 5,
-      title: "House Price Prediction",
-      description: "Analisis Harga Rumah di Bandung Menggunakan Metode Regresi Linier",
-      image: "/image/ml-project.png",
-      technologies: ["Python", "Google Colab"],
-      category: "Probability and Statistic",
-      github: "https://github.com/AhmadZakiRizqullah/RegresiLinier",
-      live: null
-    },
-    {
-      id: 6,
-      title: "My Komplek",
-      description: "Aplikasi untuk mengelola data komplek dengan sistem manajemen pengunjung yang terdigitalisasi.",
-      image: "/image/logo-baru.png",
-      technologies: ["Flutter", "Dart"],
-      category: "Mobile Development",
-      github: "https://github.com/AhmadZakiRizqullah/MyKomplek",
-      live: null
-    },
-    {
-      id: 7,
-      title: "Stock Calculator",
-      description: "Aplikasi kalkulator harga saham dengan menggunakan Flutter dan Dart.",
-      image: "/image/Calcu.png",
-      technologies: ["Flutter", "Dart"],
-      category: "Mobile Development",
-      github: "https://github.com/AhmadZakiRizqullah/KalkulatorSaham",
-      live: null
-    },
-    {
-      id: 8,
-      title: "Nexus Cow",
-      description: "Sistem monitoring kesehatan dan lokasi sapi dengan menggunakan GPS dan ESP32.",
-      image: "/image/NexusCow.png",
-      technologies: ["PHP", "ESP32", "GPS", "MQTT"],
-      category: "IOT and Web Development",
-      github: "https://github.com/AhmadZakiRizqullah/NexusCow",
-      live: null
-    },
-    {
-      id: 9,
-      title: "CodeLab OS",
-      description: "Sistem operasi khusus praktikum pemrograman untuk mahasiswa baru program studi teknik komputer.",
-      image: "/image/CodeLab.png",
-      technologies: ["OS"],
-      category: "Operating System",
-      github: "https://github.com/AhmadZakiRizqullah/CodeLabOS",
-      live: null
-    }
-  ];
+  const featuredProject = projects.find((project) => project.featured);
+  const regularProjects = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="py-20">
-      <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-8 text-center">
-        Proyek Unggulan
-      </h2>
-      <p className="text-center text-gray-600 dark:text-gray-300 mb-12 max-w-2xl mx-auto">
-        Kumpulan proyek yang menunjukkan kemampuan teknis dan kreativitas dalam memecahkan masalah dunia nyata.
-      </p>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project) => (
-          <div
-            key={project.id}
-            className="group bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl overflow-hidden shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-2"
-          >
-            <div className="relative w-full h-48 bg-gray-100 dark:bg-gray-700">
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                style={{ objectFit: "cover" }}
-                className="group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-xs font-medium rounded-full">
-                  {project.category}
+    <section id="projects" className="py-14 sm:py-16">
+      <SectionHeader
+        index="05"
+        title="Proyek Unggulan"
+        subtitle="Implementasi nyata dari sistem web, aplikasi mobile, IoT, dan kecerdasan buatan."
+      />
+
+      {featuredProject && (
+        <article className="surface-card overflow-hidden mb-10 grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-stone-100 dark:bg-zinc-800 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800">
+            <Image
+              src={featuredProject.image}
+              alt={featuredProject.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+
+          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  Proyek Utama · {featuredProject.category}
                 </span>
               </div>
-            </div>
-            
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-3 group-hover:from-purple-600 group-hover:to-pink-600 dark:group-hover:from-purple-400 dark:group-hover:to-pink-400 transition-all">
-                {project.title}
+              <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50 mb-3">
+                {featuredProject.title}
               </h3>
-              
-              <p className="text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
-                {project.description}
+              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
+                {featuredProject.description}
               </p>
-              
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.technologies.map((tech, index) => (
-                  <span
-                    key={index}
-                    className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded-md"
+
+              <ul className="flex flex-wrap gap-2 mb-6">
+                {featuredProject.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="px-2.5 py-1 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
                   >
                     {tech}
-                  </span>
+                  </li>
                 ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              {featuredProject.live && (
+                <a
+                  href={featuredProject.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  Live Demo
+                </a>
+              )}
+              {featuredProject.caseStudyHref && (
+                <Link href={featuredProject.caseStudyHref} className="btn-secondary">
+                  Detail Proyek
+                </Link>
+              )}
+              <a
+                href={featuredProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {regularProjects.map((project) => (
+          <article
+            key={project.id}
+            className="surface-card overflow-hidden flex flex-col justify-between hover:border-zinc-400 dark:hover:border-zinc-600"
+          >
+            <div>
+              <div className="relative aspect-[16/10] w-full bg-stone-100 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
               </div>
-              
-              <div className="flex gap-3">
+
+              <div className="p-5">
+                <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
+                  {project.category}
+                </p>
+                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                  {project.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="px-5 pb-5 pt-2 flex flex-col gap-4">
+              <ul className="flex flex-wrap gap-1.5">
+                {project.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="px-2 py-0.5 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex gap-2">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 px-4 py-2 bg-gray-800 dark:bg-gray-700 text-white text-center text-sm font-medium rounded-lg hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors"
+                  className="btn-secondary w-full"
                 >
-                  GitHub
+                  Lihat Repositori
                 </a>
                 {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center text-sm font-medium rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all"
+                    className="btn-primary w-full"
                   >
-                    Live Demo
+                    Demo
                   </a>
                 )}
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
-      
-      {/* <div className="text-center mt-12">
-        <Link
-          href="/projects"
-          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-lg transition-all hover:-translate-y-1 shadow-lg"
-        >
-          Lihat Semua Proyek
-          <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Link>
-      </div> */}
     </section>
   );
 };
 
-export default Projects; 
+export default Projects;

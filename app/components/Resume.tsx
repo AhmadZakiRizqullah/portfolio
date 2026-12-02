@@ -1,78 +1,39 @@
-// Image import removed; not used in this component
-
 const Resume = () => {
   return (
-    <section id="resume" className="py-20">
-      <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-8 text-center">
-        Resume / CV
-      </h2>
-      <div className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-xl rounded-2xl p-8 shadow-xl border border-white/20 dark:border-gray-700/30 hover:border-blue-500/20 dark:hover:border-blue-500/20 transition-all hover:-translate-y-1">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 mb-4">
-              Ahmad Zaki
-            </h3>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">
-              Mahasiswa Teknik Komputer | Aspiring Software Engineer
-            </p>
-            
-            <div className="space-y-4 mb-8">
-              <div>
-                <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                  Kontak
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400">📧 ahmadzakirizqullah05@gmail.com</p>
-                <p className="text-gray-600 dark:text-gray-400">📱 +62 812-2084-2580</p>
-                <p className="text-gray-600 dark:text-gray-400">📍 Jakarta, Indonesia</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                  Pendidikan
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400">Universitas Pendidikan Indonesia</p>
-                <p className="text-gray-600 dark:text-gray-400">S1 Teknik Komputer (2023-2027)</p>
-                <p className="text-gray-600 dark:text-gray-400">IPK: 3.74/4.00</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-gray-800 dark:text-gray-200 mb-2">
-                  Keahlian Teknis
-                </h4>
-                <p className="text-gray-600 dark:text-gray-400">
-                  React, Next.js, TypeScript, Node.js, PHP, MySQL, MongoDB, Tailwind CSS, Git, Docker
-                </p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="flex justify-center">
-            <div className="relative w-full max-w-md h-96 bg-gray-100 dark:bg-gray-700 rounded-lg shadow-lg overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 p-6">
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-white text-2xl font-bold">AZ</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-800 dark:text-gray-200 mb-2">
-                    Ahmad Zaki
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    Mahasiswa Teknik Komputer
-                  </p>
-                  <div className="text-sm text-gray-500 dark:text-gray-500 space-y-1">
-                    <p>📚 UPI - S1 Teknik Komputer</p>
-                    <p>💻 Full-Stack Web Developer</p>
-                    <p>🔧 AI & Machine Learning Enthusiast</p>
-                    <p>🎯 IPK: 3.74/4.00</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="resume" className="py-10 sm:py-12">
+      <div className="surface-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 bg-stone-100/70 dark:bg-zinc-900/80">
+        <div className="max-w-xl">
+          <span className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block mb-2">
+            Curriculum Vitae
+          </span>
+          <h2 className="text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-zinc-50 mb-2">
+            Ringkasan Akademik & Teknis Lengkap
+          </h2>
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Ahmad Zaki, S1 Teknik Komputer UPI (2023 - 2027, IPK 3.74/4.00). Tersedia dalam format PDF untuk kebutuhan rekrutmen atau kolaborasi riset.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="/cv.pdf"
+            download="CV-Ahmad-Zaki.pdf"
+            className="btn-primary"
+          >
+            Unduh CV (PDF)
+          </a>
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary"
+          >
+            Buka di Tab Baru
+          </a>
         </div>
       </div>
     </section>
   );
 };
 
-export default Resume; 
+export default Resume;

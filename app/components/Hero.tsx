@@ -1,48 +1,61 @@
 import Image from "next/image";
-import Link from "next/link";
 
 const Hero = () => {
   return (
-    <section className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[90vh] py-20">
-      <div className="flex-1 animate-fade-in">
-        <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 mb-6 tracking-tight animate-gradient">
-          Hello, I&apos;m <br />
-          <span className="block mt-2">Ahmad Zaki</span>
-        </h1>
-        <h2 className="text-2xl md:text-3xl font-semibold text-gray-700 dark:text-gray-300 mb-4">
-          Mahasiswa Teknik Komputer | Aspiring Computer Engineer
-        </h2>
-        <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-xl animate-fade-in-delayed">
-          Seorang mahasiswa teknik komputer dengan gairah pada web development, mobile development dan Artificial Intelligence (AI) untuk memecahkan masalah dunia nyata.
+    <section
+      id="top"
+      className="pt-14 pb-20 sm:pt-20 sm:pb-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center"
+    >
+      <div className="md:col-span-7">
+        <p className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-4">
+          Teknik Komputer · Universitas Pendidikan Indonesia
         </p>
-        <div className="flex flex-wrap gap-4 animate-fade-in-delayed-2">
-          <Link
-            href="#projects"
-            className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium rounded-lg transition-all hover:-translate-y-1 shadow-lg"
-          >
-            Lihat Proyek Saya
-          </Link>
-          <a
-            href="#contact"
-            className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-800 dark:text-white font-medium rounded-lg border border-gray-200 dark:border-gray-700 transition-all hover:-translate-y-1 shadow-lg hover:border-purple-500 dark:hover:border-purple-500"
-          >
+        <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.08] mb-5">
+          Ahmad Zaki
+        </h1>
+        <p className="text-lg sm:text-xl text-zinc-700 dark:text-zinc-300 leading-relaxed mb-8 max-w-xl">
+          Mahasiswa Teknik Komputer dengan fokus pada pengembangan web, aplikasi mobile, dan Artificial Intelligence (AI) untuk memecahkan masalah dunia nyata.
+        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <a href="#projects" className="btn-primary">
+            Lihat Proyek
+          </a>
+          <a href="#contact" className="btn-secondary">
             Hubungi Saya
+          </a>
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center min-h-[44px] px-3 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-4 decoration-zinc-300 dark:decoration-zinc-700 transition-colors"
+          >
+            Unduh CV (PDF)
           </a>
         </div>
       </div>
-      <div className="flex-1 flex justify-center animate-fade-in-delayed">
-        <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl animate-float">
-          <Image
-            src="/image/Profile.jpg"
-            alt="Ahmad Zaki - Mahasiswa Teknik Komputer"
-            fill
-            style={{ objectFit: "cover" }}
-            className="bg-gray-100 dark:bg-gray-800"
-          />
-        </div>
+
+      <div className="md:col-span-5 flex md:justify-end">
+        <figure className="w-full max-w-[320px]">
+          <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+            <Image
+              src="/image/Profile.jpg"
+              alt="Ahmad Zaki, Mahasiswa Teknik Komputer"
+              fill
+              priority
+              fetchPriority="high"
+              sizes="(max-width: 768px) 320px, 320px"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-3 flex items-center justify-between font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            <span>Bandung, Indonesia</span>
+            <span>Angkatan 2023 · IPK 3.74</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
 };
 
-export default Hero; 
+export default Hero;
