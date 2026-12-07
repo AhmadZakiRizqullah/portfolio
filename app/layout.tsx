@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+// Archivo: a grotesk with a real width axis, so headings can run heavy and
+// condensed (the "spec plate" voice) while body text stays at normal width.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
 });
 
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+// IBM Plex Mono: used only for detection labels, dates and tech names,
+// the places where the page speaks like model output.
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ahmad Zaki | Portfolio Teknik Komputer",
+  title: "Ahmad Zaki Rizqullah | Computer Vision & IoT",
   description:
-    "Portfolio Ahmad Zaki, mahasiswa Teknik Komputer UPI yang berfokus pada pengembangan web, mobile, dan Artificial Intelligence.",
+    "Portofolio Ahmad Zaki Rizqullah, mahasiswa Teknik Komputer UPI dan Engineer Intern yang membangun face recognition, smart CCTV, dan vehicle counter.",
 };
+
+// Applies the saved or system theme before first paint, so dark mode does not flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -27,8 +36,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" suppressHydrationWarning>
+      <head>
+        {/* The site ships its own dark theme; this tells the Dark Reader extension
+            to leave the page alone, so it does not rewrite the DOM before hydration. */}
+        <meta name="darkreader-lock" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-stone-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 transition-colors duration-200`}
+        className={`${archivo.variable} ${plexMono.variable} font-sans antialiased bg-paper text-ink`}
       >
         {children}
       </body>
