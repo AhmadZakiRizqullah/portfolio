@@ -1,11 +1,9 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Education from "./components/Education";
 import Experience from "./components/Experience";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Resume from "./components/Resume";
+import Skills from "./components/Skills";
+import About from "./components/About";
 import Blog from "./components/Blog";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -13,15 +11,19 @@ import Footer from "./components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold"
+      >
+        Langsung ke konten
+      </a>
       <Navbar />
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+      <main id="main" className="flex-1">
         <Hero />
-        <About />
-        <Education />
         <Experience />
-        <Skills />
         <Projects />
-        <Resume />
+        <Skills />
+        <About />
         <Blog />
         <Contact />
       </main>

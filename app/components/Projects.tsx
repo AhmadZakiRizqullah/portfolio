@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Detect from "./Detect";
 import SectionHeader from "./SectionHeader";
 
 interface ProjectItem {
@@ -18,15 +19,27 @@ interface ProjectItem {
 const projects: ProjectItem[] = [
   {
     id: 1,
-    title: "Go Mulung - Sistem Pendaftaran Driver",
+    title: "Go Mulung",
     description:
       "Website untuk pendaftaran driver layanan transportasi sampah Go-mulung dengan sistem manajemen pengguna dan pelacakan real-time.",
     image: "/image/Mulung.png",
     technologies: ["React", "Node.js", "MongoDB", "TailwindCSS"],
-    category: "Web Development",
+    category: "web_development",
     github: "https://github.com/AhmadZakiRizqullah/go-mulung",
     live: "https://go-mulung.vercel.app",
     caseStudyHref: "/projectAlpha",
+    featured: true,
+  },
+  {
+    id: 3,
+    title: "Guitar Chord AI Master",
+    description:
+      "Sistem edukasi chord gitar untuk pemula dengan integrasi YOLOv8 untuk mendeteksi posisi chord secara langsung.",
+    image: "/image/GuitarChordAI.png",
+    technologies: ["Python", "YOLOv8", "Flask", "JavaScript", "PHP"],
+    category: "computer_vision",
+    github: "https://github.com/AhmadZakiRizqullah/GuitarChordAI",
+    live: null,
     featured: true,
   },
   {
@@ -36,19 +49,19 @@ const projects: ProjectItem[] = [
       "Sistem penilaian proker Himpunan Mahasiswa Teknik Komputer UPI dengan fitur penilaian, umpan balik dosen, dan dashboard organisator.",
     image: "/image/LogoPPK.png",
     technologies: ["PHP", "MySQL", "Bootstrap", "CSS"],
-    category: "Web Development",
+    category: "Web",
     github: "https://github.com/AhmadZakiRizqullah/ProgramPenilaianProkerHIMA",
     live: null,
   },
   {
-    id: 3,
-    title: "Guitar Chord AI Master",
+    id: 8,
+    title: "Nexus Cow",
     description:
-      "Sistem edukasi chord gitar untuk pemula dengan integrasi YOLOv8 untuk mendeteksi posisi chord secara langsung.",
-    image: "/image/GuitarChordAI.png",
-    technologies: ["Python", "YOLOv8", "Flask", "JavaScript", "PHP"],
-    category: "AI & Web Development",
-    github: "https://github.com/AhmadZakiRizqullah/GuitarChordAI",
+      "Sistem pemantauan kesehatan dan lokasi ternak sapi berbasis modul GPS, ESP32, dan protokol MQTT.",
+    image: "/image/NexusCow.png",
+    technologies: ["PHP", "ESP32", "GPS", "MQTT"],
+    category: "IoT",
+    github: "https://github.com/AhmadZakiRizqullah/NexusCow",
     live: null,
   },
   {
@@ -58,8 +71,19 @@ const projects: ProjectItem[] = [
       "Sistem pemantauan jarak lingkungan kampus menggunakan sensor HC-SR04 dan Arduino yang terhubung ke web.",
     image: "/image/iot-project.png",
     technologies: ["Arduino", "Node.js", "MQTT", "React"],
-    category: "IoT & Embedded",
+    category: "IoT",
     github: "https://github.com/AhmadZakiRizqullah/iot-campus",
+    live: null,
+  },
+  {
+    id: 9,
+    title: "CodeLab OS",
+    description:
+      "Sistem operasi kustom untuk kebutuhan praktikum pemrograman mahasiswa baru Teknik Komputer.",
+    image: "/image/CodeLab.png",
+    technologies: ["Operating System"],
+    category: "Sistem",
+    github: "https://github.com/AhmadZakiRizqullah/CodeLabOS",
     live: null,
   },
   {
@@ -69,7 +93,7 @@ const projects: ProjectItem[] = [
       "Analisis prediksi harga rumah di Bandung menggunakan metode regresi linier berbasis data historis.",
     image: "/image/ml-project.png",
     technologies: ["Python", "Google Colab"],
-    category: "Data & Statistics",
+    category: "Data",
     github: "https://github.com/AhmadZakiRizqullah/RegresiLinier",
     live: null,
   },
@@ -80,7 +104,7 @@ const projects: ProjectItem[] = [
       "Aplikasi mobile untuk mengelola data komplek perumahan dan manajemen kunjungan tamu secara digital.",
     image: "/image/logo-baru.png",
     technologies: ["Flutter", "Dart"],
-    category: "Mobile Development",
+    category: "Mobile",
     github: "https://github.com/AhmadZakiRizqullah/MyKomplek",
     live: null,
   },
@@ -91,178 +115,126 @@ const projects: ProjectItem[] = [
       "Aplikasi kalkulator perhitungan nilai dan simulasi harga saham berbasis Flutter dan Dart.",
     image: "/image/Calcu.png",
     technologies: ["Flutter", "Dart"],
-    category: "Mobile Development",
+    category: "Mobile",
     github: "https://github.com/AhmadZakiRizqullah/KalkulatorSaham",
-    live: null,
-  },
-  {
-    id: 8,
-    title: "Nexus Cow",
-    description:
-      "Sistem pemantauan kesehatan dan lokasi ternak sapi berbasis modul GPS, ESP32, dan protokol MQTT.",
-    image: "/image/NexusCow.png",
-    technologies: ["PHP", "ESP32", "GPS", "MQTT"],
-    category: "IoT & Web",
-    github: "https://github.com/AhmadZakiRizqullah/NexusCow",
-    live: null,
-  },
-  {
-    id: 9,
-    title: "CodeLab OS",
-    description:
-      "Sistem operasi kustom untuk kebutuhan praktikum pemrograman mahasiswa baru Teknik Komputer.",
-    image: "/image/CodeLab.png",
-    technologies: ["Operating System"],
-    category: "Systems",
-    github: "https://github.com/AhmadZakiRizqullah/CodeLabOS",
     live: null,
   },
 ];
 
+const ExternalLink = ({ href, children }: { href: string; children: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className="btn-link">
+    {children}
+    <span className="sr-only"> (tab baru)</span>
+  </a>
+);
+
+// Hierarchy: the two projects with a live demo or a computer-vision core get
+// large frames; the rest are an index you can scan in one pass.
 const Projects = () => {
-  const featuredProject = projects.find((project) => project.featured);
-  const regularProjects = projects.filter((project) => !project.featured);
+  const featured = projects.filter((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
 
   return (
-    <section id="projects" className="py-14 sm:py-16">
-      <SectionHeader
-        index="05"
-        title="Proyek Unggulan"
-        subtitle="Implementasi nyata dari sistem web, aplikasi mobile, IoT, dan kecerdasan buatan."
-      />
+    <section id="projects" className="py-20 sm:py-28">
+      <div className="wrap">
+        <SectionHeader
+          index="02"
+          title="Proyek"
+          meta={`${projects.length} repositori`}
+          intro="Sistem web, aplikasi mobile, IoT, dan computer vision. Semua kode sumber terbuka di GitHub."
+        />
 
-      {featuredProject && (
-        <article className="surface-card overflow-hidden mb-10 grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[300px] bg-stone-100 dark:bg-zinc-800 border-b lg:border-b-0 lg:border-r border-zinc-200 dark:border-zinc-800">
-            <Image
-              src={featuredProject.image}
-              alt={featuredProject.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+          {featured.map((project) => (
+            <article key={project.id} className="flex flex-col">
+              <Detect
+                label={project.category}
+                className="[--det-pad:8px] [--det-arm:18px] mt-8 mx-2"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-surface border border-line">
+                  <Image
+                    src={project.image}
+                    alt={`Logo ${project.title}`}
+                    fill
+                    sizes="(max-width: 768px) 92vw, 540px"
+                    className="object-cover"
+                  />
+                </div>
+              </Detect>
 
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                  Proyek Utama · {featuredProject.category}
-                </span>
-              </div>
-              <h3 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50 mb-3">
-                {featuredProject.title}
+              <h3 className="display mt-8 text-[clamp(1.75rem,3vw,2.5rem)]">
+                {project.title}
               </h3>
-              <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
-                {featuredProject.description}
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted max-w-lg">
+                {project.description}
+              </p>
+              <p className="mt-4 font-mono text-sm">
+                {project.technologies.join(" · ")}
               </p>
 
-              <ul className="flex flex-wrap gap-2 mb-6">
-                {featuredProject.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="px-2.5 py-1 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+                {project.caseStudyHref && (
+                  <Link href={project.caseStudyHref} className="btn-primary mr-1">
+                    Baca studi kasus
+                  </Link>
+                )}
+                {project.live && <ExternalLink href={project.live}>Live demo</ExternalLink>}
+                <ExternalLink href={project.github}>Kode di GitHub</ExternalLink>
+              </div>
+            </article>
+          ))}
+        </div>
 
-            <div className="flex flex-wrap gap-3">
-              {featuredProject.live && (
-                <a
-                  href={featuredProject.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  Live Demo
-                </a>
-              )}
-              {featuredProject.caseStudyHref && (
-                <Link href={featuredProject.caseStudyHref} className="btn-secondary">
-                  Detail Proyek
-                </Link>
-              )}
-              <a
-                href={featuredProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary"
+        <div className="mt-24">
+          <h3 className="font-mono text-sm text-muted mb-4">
+            Proyek lainnya ({others.length})
+          </h3>
+          <ul className="border-t border-ink">
+            {others.map((project) => (
+              <li
+                key={project.id}
+                className="grid grid-cols-[4rem_1fr] sm:grid-cols-[5rem_1fr_auto] gap-x-5 sm:gap-x-8 gap-y-2 py-6 border-b border-line items-start"
               >
-                GitHub
-              </a>
-            </div>
-          </div>
-        </article>
-      )}
+                <div className="relative w-16 h-16 sm:w-20 sm:h-20 overflow-hidden border border-line bg-surface">
+                  <Image
+                    src={project.image}
+                    alt={`Logo ${project.title}`}
+                    fill
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {regularProjects.map((project) => (
-          <article
-            key={project.id}
-            className="surface-card overflow-hidden flex flex-col justify-between hover:border-zinc-400 dark:hover:border-zinc-600"
-          >
-            <div>
-              <div className="relative aspect-[16/10] w-full bg-stone-100 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
-                />
-              </div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h4 className="text-xl sm:text-2xl font-bold tracking-tight">
+                      {project.title}
+                    </h4>
+                    <span className="font-mono text-xs text-muted">{project.category}</span>
+                  </div>
+                  <p className="mt-1.5 text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                    {project.description}
+                  </p>
+                  <p className="mt-2 font-mono text-xs sm:text-sm">
+                    {project.technologies.join(" · ")}
+                  </p>
+                </div>
 
-              <div className="p-5">
-                <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 mb-1.5">
-                  {project.category}
-                </p>
-                <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50 mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
-                  {project.description}
-                </p>
-              </div>
-            </div>
-
-            <div className="px-5 pb-5 pt-2 flex flex-col gap-4">
-              <ul className="flex flex-wrap gap-1.5">
-                {project.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="px-2 py-0.5 rounded text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex gap-2">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary w-full"
-                >
-                  Lihat Repositori
-                </a>
-                {project.live && (
+                <div className="col-start-2 sm:col-start-auto sm:pt-1">
                   <a
-                    href={project.live}
+                    href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary w-full"
+                    className="btn-link whitespace-nowrap"
                   >
-                    Demo
+                    Repositori
+                    <span className="sr-only"> {project.title} (tab baru)</span>
                   </a>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -2,31 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Palette: warm paper + near-black ink + one signal orange.
+  Orange is the colour of the detection overlays (the identity motif) and is
+  visible on both the bright photo background and the dark theme. It is used
+  as a fill behind dark text; `signal-ink` is the darker/lighter variant that
+  passes AA when orange has to be text.
+*/
 :root {
-  --background: #fafaf9;
-  --surface: #ffffff;
-  --surface-subtle: #f5f5f4;
-  --border: #e4e4e7;
-  --foreground: #18181b;
-  --foreground-muted: #52525b;
-  --accent: #047857;
-  --accent-hover: #065f46;
+  --paper: 243 241 236;
+  --surface: 251 250 247;
+  --ink: 18 18 16;
+  --muted: 87 84 77;
+  --line: 214 210 200;
+  --signal: 255 91 31;
+  --signal-ink: 179 56 10;
+  --on-signal: 18 18 16;
+
+  /* Experience band: a deeper paper tone, so the section still reads as its own
+     block while following the light theme. */
+  --band: 231 227 217;
+  --band-ink: 18 18 16;
+  --band-muted: 87 84 77;
+  --band-line: 205 200 188;
+  --band-signal: 255 91 31;
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #18181b;
-  --surface-subtle: #111113;
-  --border: #27272a;
-  --foreground: #fafafa;
-  --foreground-muted: #a1a1aa;
-  --accent: #34d399;
-  --accent-hover: #6ee7b7;
+  --paper: 14 14 12;
+  --surface: 24 24 21;
+  --ink: 241 239 233;
+  --muted: 166 162 151;
+  --line: 48 47 42;
+  --signal: 255 106 46;
+  --signal-ink: 255 138 87;
+  --on-signal: 14 14 12;
+
+  --band: 24 24 21;
+  --band-ink: 241 239 233;
+  --band-muted: 166 162 151;
+  --band-line: 58 57 52;
+  --band-signal: 255 138 87;
 }
 
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  /* Exactly the sticky header (h-16 + 1px border), so no sliver of the previous section shows. */
+  scroll-padding-top: 65px;
+}
+
+/* Anchor jumps skip most of a section's top padding, so the heading label lands
+   about 40px under the header instead of ~180px. Normal scrolling is unaffected. */
+main > section[id]:not(#top) {
+  scroll-margin-top: -2.5rem;
+}
+
+@media (min-width: 640px) {
+  main > section[id]:not(#top) {
+    scroll-margin-top: -4.5rem;
+  }
 }
 
 html.dark {
@@ -34,9 +69,8 @@ html.dark {
 }
 
 body {
-  color: var(--foreground);
-  background-color: var(--background);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  color: rgb(var(--ink));
+  background-color: rgb(var(--paper));
 }
 
 @layer base {
@@ -61,28 +95,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #a1a1aa transparent;
-}
-
-.dark * {
-  scrollbar-color: #3f3f46 transparent;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #a1a1aa;
-  border-radius: 3px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background-color: #3f3f46;
+  scrollbar-color: rgb(var(--muted)) transparent;
 }
 
 :focus:not(:focus-visible) {
@@ -90,17 +103,93 @@ body {
 }
 
 *:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid rgb(var(--signal-ink));
+  outline-offset: 3px;
 }
 
 ::selection {
-  background-color: rgba(4, 120, 87, 0.16);
+  background-color: rgb(var(--signal) / 0.3);
   color: inherit;
 }
 
-.dark ::selection {
-  background-color: rgba(52, 211, 153, 0.24);
+/* ---------- Detection motif (in components layer so utilities can override its variables) ---------- */
+
+@layer components {
+  .det {
+    --det-color: var(--signal);
+    --det-arm: 14px;
+    --det-w: 2px;
+    --det-pad: 0px;
+    position: relative;
+  }
+
+  .det-c {
+    position: absolute;
+    width: var(--det-arm);
+    height: var(--det-arm);
+    border: 0 solid rgb(var(--det-color));
+    pointer-events: none;
+  }
+
+  .det-tl { top: calc(var(--det-pad) * -1); left: calc(var(--det-pad) * -1); border-top-width: var(--det-w); border-left-width: var(--det-w); --tx: -1; --ty: -1; }
+  .det-tr { top: calc(var(--det-pad) * -1); right: calc(var(--det-pad) * -1); border-top-width: var(--det-w); border-right-width: var(--det-w); --tx: 1; --ty: -1; }
+  .det-bl { bottom: calc(var(--det-pad) * -1); left: calc(var(--det-pad) * -1); border-bottom-width: var(--det-w); border-left-width: var(--det-w); --tx: -1; --ty: 1; }
+  .det-br { bottom: calc(var(--det-pad) * -1); right: calc(var(--det-pad) * -1); border-bottom-width: var(--det-w); border-right-width: var(--det-w); --tx: 1; --ty: 1; }
+
+  .det-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--det-w) solid rgb(var(--det-color));
+    pointer-events: none;
+  }
+
+  .det-label {
+    position: absolute;
+    left: calc(var(--det-pad) * -1);
+    bottom: calc(100% + var(--det-pad));
+    padding: 3px 6px;
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: rgb(var(--det-color));
+    color: rgb(var(--on-signal));
+  }
+
+  .det-label-bottom {
+    bottom: auto;
+    top: calc(100% + var(--det-pad));
+  }
+}
+
+/* Hero overlays "lock on" once when the page loads. */
+@keyframes det-pop {
+  from { opacity: 0; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.det-draw {
+  animation: det-pop 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Section headings: corners close in on the title as it scrolls into view.
+   Progressive enhancement, browsers without scroll timelines show the final state. */
+@keyframes det-lock {
+  from { opacity: 0; transform: translate(calc(var(--tx) * 14px), calc(var(--ty) * 14px)); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .det-lock .det-c {
+      animation: det-lock linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,25 +201,39 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
 @layer components {
-  .surface-card {
-    @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl transition-colors duration-200;
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .display {
+    @apply font-black leading-[0.88] tracking-[-0.02em];
+    font-stretch: 72%;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[2px] border text-sm font-semibold transition-colors duration-150 active:translate-y-px disabled:opacity-60 disabled:active:translate-y-0;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:active:bg-emerald-300 text-white dark:text-zinc-950 text-sm font-medium transition-colors duration-150;
+    @apply btn bg-ink text-paper border-ink hover:bg-signal hover:border-signal hover:text-signal-on;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-400 text-zinc-900 dark:text-zinc-100 text-sm font-medium transition-colors duration-150;
+    @apply btn bg-transparent text-ink border-ink/70 hover:border-ink hover:bg-ink/[0.06] active:bg-ink/10;
+  }
+
+  .btn-link {
+    @apply inline-flex items-center min-h-[44px] text-sm font-semibold underline decoration-signal decoration-2 underline-offset-[6px] hover:text-signal-ink hover:decoration-signal-ink transition-colors;
   }
 
   .form-input {
-    @apply w-full min-h-[44px] px-3.5 py-2.5 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-lg text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-emerald-700 dark:focus:border-emerald-400 focus:ring-1 focus:ring-emerald-700 dark:focus:ring-emerald-400 transition-colors duration-150;
+    @apply w-full min-h-[44px] px-3.5 py-2.5 rounded-[2px] bg-paper border border-line text-ink placeholder:text-muted hover:border-muted focus:border-ink aria-[invalid=true]:border-red-700 dark:aria-[invalid=true]:border-red-400 transition-colors;
   }
 }

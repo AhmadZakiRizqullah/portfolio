@@ -1,23 +1,35 @@
+import Detect from "./Detect";
+
 interface SectionHeaderProps {
   index: string;
   title: string;
-  subtitle?: string;
+  meta: string;
+  intro?: string;
+  introClassName?: string;
 }
 
-const SectionHeader = ({ index, title, subtitle }: SectionHeaderProps) => {
+const SectionHeader = ({
+  index,
+  title,
+  meta,
+  intro,
+  introClassName = "text-muted",
+}: SectionHeaderProps) => {
   return (
-    <div className="border-t border-zinc-200 dark:border-zinc-800 pt-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div className="flex items-baseline gap-3">
-        <span className="font-mono text-xs tracking-wider text-emerald-700 dark:text-emerald-400">
-          {index}
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          {title}
-        </h2>
+    <div className="grid gap-6 md:grid-cols-12 md:items-end mb-12 sm:mb-16">
+      <div className="md:col-span-7 pt-8">
+        <Detect
+          label={`${index} · ${meta}`}
+          className="det-lock inline-block [--det-pad:12px] ml-3"
+        >
+          <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)]">{title}</h2>
+        </Detect>
       </div>
-      {subtitle && (
-        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-md">
-          {subtitle}
+      {intro && (
+        <p
+          className={`md:col-span-5 text-base sm:text-lg leading-relaxed max-w-md ${introClassName}`}
+        >
+          {intro}
         </p>
       )}
     </div>

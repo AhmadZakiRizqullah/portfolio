@@ -45,65 +45,63 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
+// Tinted band: the one section on a different surface, so the strongest evidence
+// (current engineering work) is the first thing that changes the rhythm.
 const Experience = () => {
   return (
-    <section id="experience" className="py-14 sm:py-16">
-      <SectionHeader
-        index="03"
-        title="Pengalaman"
-        subtitle="Pengalaman engineering, riset terapan, dan kepemimpinan organisasi."
-      />
+    <section id="experience" className="bg-band text-band-ink py-20 sm:py-28 dark:border-y dark:border-band-line">
+      <div className="wrap">
+        <SectionHeader
+          index="01"
+          title="Pengalaman"
+          meta={`${experiences.length} posisi`}
+          intro="Engineering di industri, riset terapan computer vision, dan kepemimpinan organisasi kampus."
+          introClassName="text-band-muted"
+        />
 
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
-        {experiences.map((exp) => (
-          <div
-            key={`${exp.organization}-${exp.role}`}
-            className="py-8 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8"
-          >
-            <div className="md:col-span-4">
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
-                  {exp.period}
-                </span>
+        <ol className="border-t border-band-line">
+          {experiences.map((exp) => (
+            <li
+              key={`${exp.organization}-${exp.role}`}
+              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 sm:py-12 border-b border-band-line"
+            >
+              <div className="md:col-span-3 flex flex-wrap content-start items-center gap-3 font-mono text-sm text-band-muted">
+                <span>{exp.period}</span>
                 {exp.current && (
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
-                      aria-hidden="true"
-                    />
-                    Aktif
+                  <span className="bg-band-signal text-signal-on text-[11px] font-semibold px-1.5 py-0.5 leading-tight">
+                    aktif
                   </span>
                 )}
               </div>
-              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                {exp.organization}
-              </p>
-            </div>
 
-            <div className="md:col-span-8">
-              <h3
-                className={`text-lg sm:text-xl font-semibold text-zinc-900 dark:text-zinc-50 ${
-                  exp.highlights.length > 0 ? "mb-3" : ""
-                }`}
-              >
-                {exp.role}
-              </h3>
-              {exp.highlights.length > 0 && (
-                <ul className="space-y-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-                  {exp.highlights.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span
-                        className="mt-2 w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        ))}
+              <div className="md:col-span-4">
+                <h3
+                  className={`display ${
+                    exp.current
+                      ? "text-[clamp(1.75rem,3.25vw,2.5rem)]"
+                      : "text-[clamp(1.5rem,2.5vw,2rem)]"
+                  }`}
+                >
+                  {exp.role}
+                </h3>
+                <p className="mt-3 text-base font-medium text-band-muted">
+                  {exp.organization}
+                </p>
+              </div>
+
+              <ul className="md:col-span-5 space-y-3 text-base leading-relaxed">
+                {exp.highlights.map((point, i) => (
+                  <li key={point} className="grid grid-cols-[2rem_1fr]">
+                    <span className="font-mono text-xs text-band-muted pt-1.5">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
