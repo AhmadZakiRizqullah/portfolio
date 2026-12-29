@@ -16,7 +16,7 @@ const SectionHeader = ({
   introClassName = "text-muted",
 }: SectionHeaderProps) => {
   return (
-    <div className="grid gap-6 md:grid-cols-12 md:items-end mb-12 sm:mb-16">
+    <div className="section-head grid gap-6 md:grid-cols-12 md:items-end mb-12 sm:mb-16">
       <div className="md:col-span-7 pt-8">
         <Detect
           label={`${index} · ${meta}`}

@@ -175,20 +175,62 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
-/* Section headings: corners close in on the title as it scrolls into view.
-   Progressive enhancement, browsers without scroll timelines show the final state. */
+/* Changing section, played by SectionMotion.tsx: a scan bar crosses the title, the
+   corners lock on, the label prints, and the content settles below. It tells the
+   visitor a new section has started. `screen` keeps waiting content visible in print. */
 @keyframes det-lock {
-  from { opacity: 0; transform: translate(calc(var(--tx) * 14px), calc(var(--ty) * 14px)); }
-  to { opacity: 1; transform: translate(0, 0); }
+  from { opacity: 0; transform: translate(calc(var(--tx) * 28px), calc(var(--ty) * 28px)); }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .det-lock .det-c {
-      animation: det-lock linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
-    }
+@keyframes scan-reveal {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+
+@keyframes scan-bar {
+  from { left: 0; opacity: 1; }
+  85% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+
+@keyframes section-settle {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-enter="wait"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-enter="wait"] .det-draw {
+    animation: none;
+  }
+
+  [data-enter="play"]:not(.section-head),
+  .section-head[data-enter="play"] > p {
+    animation: section-settle 600ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  [data-enter="play"] .det-lock h2 {
+    animation: scan-reveal 450ms ease-in-out backwards;
+  }
+
+  [data-enter="play"] .det-lock::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: rgb(var(--det-color));
+    opacity: 0;
+    animation: scan-bar 450ms ease-in-out;
+  }
+
+  [data-enter="play"] .det-lock .det-c {
+    animation: det-lock 420ms 330ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  [data-enter="play"] .det-lock .det-label {
+    animation: scan-reveal 260ms 600ms ease-out backwards;
   }
 }
 
